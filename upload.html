@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Dashboard | Nexus</title>
+    <link rel="stylesheet" href="style.css">
+    <script>if(sessionStorage.getItem('isLoggedIn') !== 'true') window.location.href='login.html';</script>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="loader-wrapper"><div class="loader"></div></div>
+
+    <div style="max-width: 1200px; margin: 40px auto; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h2 style="font-size: 2rem; font-weight: 800;">Faculty Dashboard.</h2>
+            <button onclick="sessionStorage.clear(); window.location.href='index.html'" style="background: rgba(248, 113, 113, 0.1); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); padding: 10px 20px; border-radius: 12px; font-weight: 600;">Secure Logout</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+            <div class="glass-card" style="padding: 25px; text-align: center; border-bottom: 3px solid var(--accent);">
+                <p style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px; margin-bottom: 5px;">TOTAL STUDENTS</p>
+                <h2 id="totalCount" style="font-size: 2.5rem;">0</h2>
+            </div>
+            <div class="glass-card" style="padding: 25px; text-align: center; border-bottom: 3px solid var(--student-accent);">
+                <p style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px; margin-bottom: 5px;">CLASS AVERAGE</p>
+                <h2 id="avgMarks" style="font-size: 2.5rem;">0%</h2>
+            </div>
+            <div class="glass-card" style="padding: 25px; text-align: center; border-bottom: 3px solid #f39c12;">
+                <p style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px; margin-bottom: 5px;">HIGHEST SCORE</p>
+                <h2 id="topMark" style="font-size: 2.5rem;">0</h2>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 35px; margin-bottom: 30px;">
+            <form id="studentForm" style="display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 15px;">
+                <div class="input-group">
+                    <input type="text" id="sID" placeholder="ID Number" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="sName" placeholder="Student Name" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="sClass" placeholder="Department" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="sMarks" placeholder="Marks" required style="width: 100%; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                </div>
+                <button type="submit" id="submitBtn" style="padding: 0 30px; background: var(--accent); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Save Record</button>
+            </form>
+        </div>
+
+        <div class="glass-card" style="padding: 20px; overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Student Name</th><th>Class</th><th>Marks</th><th style="text-align: right;">Action</th></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nexus | Academic Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="loader-wrapper"><div class="loader"></div></div>
+
+    <div style="max-width: 1000px; margin: 100px auto; padding: 20px;">
+        <header style="margin-bottom: 50px;">
+            <h1 style="font-size: 3.5rem; font-weight: 800; letter-spacing: -2px;">Nexus Hub.</h1>
+            <p style="color: #94a3b8; font-size: 1.1rem;">University Information Management System</p>
+        </header>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+            <a href="results.html" class="glass-card" style="padding: 50px; text-decoration: none; color: white;">
+                <div style="font-size: 2.5rem; margin-bottom: 20px;">📊</div>
+                <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Student Records</h2>
+                <p style="color: #94a3b8; line-height: 1.6;">Search academic performance and download official PDF reports.</p>
+                <div style="margin-top: 40px; font-weight: bold; color: var(--student-accent);">View Results →</div>
+            </a>
+
+            <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 20px;">
+                <a href="login.html" class="glass-card" style="padding: 30px; text-decoration: none; color: white; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">🛡️</div>
+                    <h3 style="font-size: 1.3rem;">Faculty Access</h3>
+                    <p style="color: #64748b; font-size: 0.85rem;">Secure Login</p>
+                </a>
+                <div class="glass-card" style="padding: 30px; display: flex; flex-direction: column; justify-content: center;">
+                    <h3 id="liveClock" style="font-size: 1.3rem; font-family: monospace;">00:00:00</h3>
+                    <p style="color: #34d399; font-size: 0.85rem;">System Operational</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = () => setTimeout(() => document.getElementById('loader-wrapper').classList.add('loader-hidden'), 600);
+        setInterval(() => { document.getElementById('liveClock').innerText = new Date().toLocaleTimeString(); }, 1000);
+    </script>
+</body>
+</html>

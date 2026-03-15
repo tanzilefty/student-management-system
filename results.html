@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Results | Nexus Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="loader-wrapper"><div class="loader"></div></div>
+
+    <div style="max-width: 900px; margin: 60px auto; padding: 20px;">
+        <header style="margin-bottom: 40px; text-align: center;">
+            <h1 style="font-size: 2.5rem; font-weight: 800;">Student Result Portal</h1>
+            <p style="color: #94a3b8;">Enter your details below to fetch your transcript.</p>
+        </header>
+
+        <div class="glass-card" style="padding: 40px;">
+            <div style="position: relative; margin-bottom: 30px;">
+                <input type="text" id="search" placeholder="Search by ID or Name..." style="width: 100%; padding: 20px 20px 20px 50px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 15px; color: white; font-size: 1.1rem; outline: none;">
+                <span style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); opacity: 0.5;">🔍</span>
+            </div>
+
+            <div id="resultContainer" style="display: none;">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Student Name</th><th>Class</th><th>Marks</th></tr>
+                    </thead>
+                    <tbody id="resBody"></tbody>
+                </table>
+                <div style="margin-top: 30px; text-align: center;">
+                    <button onclick="window.print()" style="background: #1e293b; color: white; padding: 15px 40px; border-radius: 12px; font-weight: 600;">Download / Print Report</button>
+                </div>
+            </div>
+
+            <div id="emptyMsg" style="text-align: center; color: #64748b; padding: 40px;">
+                Start typing to find your records...
+            </div>
+        </div>
+        <a href="index.html" style="display: block; text-align: center; margin-top: 30px; color: #64748b; text-decoration: none;">← Back to Home</a>
+    </div>
+
+    <script>
+        window.onload = () => setTimeout(() => document.getElementById('loader-wrapper').classList.add('loader-hidden'), 600);
+
+        const searchInput = document.getElementById('search');
+        const resBody = document.getElementById('resBody');
+        const resultContainer = document.getElementById('resultContainer');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const students = JSON.parse(localStorage.getItem('students')) || [];
+            
+            if(term.length < 1) {
+                resultContainer.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+
+            const filtered = students.filter(s => 
+                s.id.toLowerCase().includes(term) || 
+                s.name.toLowerCase().includes(term)
+            );
+
+            if(filtered.length > 0) {
+                emptyMsg.style.display = 'none';
+                resultContainer.style.display = 'block';
+                resBody.innerHTML = filtered.map(s => `
+                    <tr>
+                        <td>${s.id}</td>
+                        <td style="font-weight:600">${s.name}</td>
+                        <td>${s.class}</td>
+                        <td style="font-weight:800; color:var(--student-accent)">${s.marks}</td>
+                    </tr>
+                `).join('');
+            } else {
+                resultContainer.style.display = 'none';
+                emptyMsg.innerText = "No records found matching that ID or name.";
+                emptyMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
